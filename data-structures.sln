@@ -114,6 +114,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "01-6-StaticVariables", "01-
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "04-2-BuildALinkedList", "04-2-BuildALinkedList\04-2-BuildALinkedList.csproj", "{2A494DFB-D49F-4B83-BEF1-2ED710DAD49D}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "05-1-BuildAStackAndQueue", "05-1-BuildAStackAndQueue\05-1-BuildAStackAndQueue.csproj", "{A42EEF3E-76F3-4705-B35D-15FF8E2A7421}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -332,6 +334,10 @@ Global
 		{2A494DFB-D49F-4B83-BEF1-2ED710DAD49D}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{2A494DFB-D49F-4B83-BEF1-2ED710DAD49D}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{2A494DFB-D49F-4B83-BEF1-2ED710DAD49D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A42EEF3E-76F3-4705-B35D-15FF8E2A7421}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A42EEF3E-76F3-4705-B35D-15FF8E2A7421}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A42EEF3E-76F3-4705-B35D-15FF8E2A7421}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A42EEF3E-76F3-4705-B35D-15FF8E2A7421}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format is based on
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-11-29
+
 ### Added
 
 - `04-2-BuildALinkedList`: singly and doubly linked lists built from scratch (in `LabUtils/LinkedList`), with insert, remove, reverse, walking backwards, and a timing comparison with `List<T>`.

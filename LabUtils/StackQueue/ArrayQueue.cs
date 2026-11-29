@@ -15,6 +15,11 @@
         public int Count { get; private set; }
 
         /// <summary>
+        /// How many items fit in the array right now
+        /// </summary>
+        public int Capacity => _items.Length;
+
+        /// <summary>
         /// Parameterized constructor
         /// </summary>
         /// <param name="capacity">How many items fit before the array has to grow</param>
@@ -24,8 +29,8 @@
         }
 
         /// <summary>
-        /// Adds a value to the back of the queue. O(1), except when the array is full and
-        /// has to be copied into one twice as big
+        /// Adds a value to the back of the queue. Amortized O(1): usually one step, and when
+        /// the array is full it is copied into one twice as big (O(n))
         /// </summary>
         /// <param name="value">The value to add</param>
         public void Enqueue(T value)
@@ -53,6 +58,8 @@
             }
 
             T value = _items[_front];
+
+            //clear the slot so the array doesn't keep the object alive
             _items[_front] = default!;
             _front = (_front + 1) % _items.Length;
             Count--;
@@ -87,6 +94,28 @@
 
             _items = bigger;
             _front = 0;
+        }
+
+        /// <summary>
+        /// Shows the array exactly as it is stored, slot by slot, with "-" for an empty
+        /// slot, so you can see where the front is and how the back wraps around
+        /// </summary>
+        /// <returns>The slots and the front index</returns>
+        public string Slots()
+        {
+            string[] slots = new string[_items.Length];
+            for (int i = 0; i < slots.Length; i++)
+            {
+                slots[i] = "-";
+            }
+
+            for (int i = 0; i < Count; i++)
+            {
+                int index = (_front + i) % _items.Length;
+                slots[index] = $"{_items[index]}";
+            }
+
+            return $"[{string.Join(", ", slots)}] front at index {_front}";
         }
 
         /// <summary>

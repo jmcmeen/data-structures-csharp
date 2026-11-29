@@ -22,8 +22,9 @@ namespace _05_1_BuildAStackAndQueue
             ArrayStack<string> plates = new ArrayStack<string>(2);
             plates.Push("red plate");
             plates.Push("green plate");
-            plates.Push("blue plate"); //the array was full, so it doubled to 4
-            Console.WriteLine($"ArrayStack: {plates}");
+            Console.WriteLine($"Capacity: {plates.Capacity}");
+            plates.Push("blue plate"); //the array was full, so it doubles to 4
+            Console.WriteLine($"ArrayStack: {plates}, Capacity: {plates.Capacity}");
             Console.WriteLine($"Peek: {plates.Peek()}");
             Console.WriteLine($"Pop: {plates.Pop()}");
             Console.WriteLine($"after Pop: {plates}, Count: {plates.Count}\n");
@@ -42,24 +43,28 @@ namespace _05_1_BuildAStackAndQueue
             Console.WriteLine();
 
             //A classic stack problem: are the brackets in an expression balanced?
-            foreach (string expression in new[] { "(a + b) * [c - d]", "{[(])}", "((x)" })
+            foreach (string expression in new[] { "(a + b) * [c - d]", "{[(])}", "((x)", ")(" })
             {
                 Console.WriteLine($"\"{expression}\" balanced? {IsBalanced(expression)}");
             }
             Console.WriteLine();
 
             /*------------------array queue-------------------*/
-            //Watch the front move forward and the back wrap around to the start of the array
+            //ToString shows the queue in order; Slots shows the array as it is really stored,
+            //so we can watch the front move forward and the back wrap around
             ArrayQueue<int> tickets = new ArrayQueue<int>(4);
             tickets.Enqueue(1);
             tickets.Enqueue(2);
             tickets.Enqueue(3);
             Console.WriteLine($"ArrayQueue: {tickets}");
+            Console.WriteLine($"  slots: {tickets.Slots()}");
             Console.WriteLine($"Dequeue: {tickets.Dequeue()}, Dequeue: {tickets.Dequeue()}");
+            Console.WriteLine($"  slots: {tickets.Slots()}");
             tickets.Enqueue(4);
             tickets.Enqueue(5); //this one wraps around into the slot ticket 1 left
             tickets.Enqueue(6);
-            Console.WriteLine($"after wrapping around: {tickets}, Count: {tickets.Count}\n");
+            Console.WriteLine($"after wrapping around: {tickets}, Count: {tickets.Count}");
+            Console.WriteLine($"  slots: {tickets.Slots()}\n");
 
             /*------------------linked queue-------------------*/
             LinkedQueue<string> line = new LinkedQueue<string>();

@@ -13,6 +13,11 @@
         public int Count { get; private set; }
 
         /// <summary>
+        /// How many items fit in the array right now
+        /// </summary>
+        public int Capacity => _items.Length;
+
+        /// <summary>
         /// Parameterized constructor
         /// </summary>
         /// <param name="capacity">How many items fit before the array has to grow</param>
@@ -22,8 +27,9 @@
         }
 
         /// <summary>
-        /// Puts a value on top of the stack. O(1), except when the array is full and has to
-        /// be copied into one twice as big
+        /// Puts a value on top of the stack. Amortized O(1): usually one step, and when the
+        /// array is full it is copied into one twice as big (O(n)), which happens rarely enough
+        /// that the average stays constant
         /// </summary>
         /// <param name="value">The value to push</param>
         public void Push(T value)

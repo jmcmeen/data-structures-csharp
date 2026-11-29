@@ -24,8 +24,12 @@ To view class diagram files, you will need the Class Desginer under Get Tools an
 - [W3Schools C# Tutorial](https://www.w3schools.com/cs/index.php)
 
 This repository is constantly evolving, so please check back often or give it a star. If you have any 
-suggestions for additions or modifications, please contact me [here](johnmcmeen@gmail.com).
+suggestions for additions or modifications, please contact me [here](mailto:johnmcmeen@gmail.com).
 
 ## Acknowledgments
-Much of this material has been originally sourced from [C-Sharp-Data-Structures-and-Algorithms---Second-Edition](https://github.com/PacktPublishing/C-Sharp-Data-Structures-and-Algorithms---Second-Edition) by Packt Publishing.
+Much of this material has been originally sourced from [C-Sharp-Data-Structures-and-Algorithms---Second-Edition](https://github.com/PacktPublishing/C-Sharp-Data-Structures-and-Algorithms---Second-Edition) by Packt Publishing, the companion code for *C# Data Structures and Algorithms* (2nd edition) by Marcin Jamro. The chapter projects (03 onward, except `03-1-Arrays` and `04-1-Lists`) and most of `LabUtils` come from it.
 Many more examples coming soon!
+
+## License
+
+[MIT](LICENSE): Copyright (c) 2023 Packt for the book's code, and Copyright (c) 2024-2026 John McMeen for the rest.

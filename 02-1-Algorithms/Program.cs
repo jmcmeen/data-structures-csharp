@@ -46,8 +46,12 @@
             Console.WriteLine();
 
             /*------------------O(n^2): quadratic time-------------------*/
-            //Comparing every element with every other element takes about n * n steps.
-            //Doubling the input makes it take four times as long
+            //Comparing every element with every other element takes n * (n - 1) / 2 steps,
+            //which is about n * n / 2. That is still O(n^2), because Big O ignores constant
+            //factors like the 1/2: what matters is that 10 times the input takes about
+            //100 times as many steps.
+            //(Our arrays happen to be sorted, where checking neighbors would be enough.
+            //Comparing every pair is the way to check data that isn't sorted.)
             Console.WriteLine("Checking for duplicates by comparing every pair:");
             foreach (int size in new[] { 10, 100, 1_000 })
             {

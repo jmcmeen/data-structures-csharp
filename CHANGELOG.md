@@ -12,7 +12,7 @@ All notable changes to this project are documented here. The format is based on
 
 ### Changed
 
-- `09-FractalGeneration` targets Windows (`net10.0-windows`), since System.Drawing only works there, and uses System.Drawing.Common 11.0.0.
+- `09-FractalGeneration` targets Windows (`net10.0-windows`), since System.Drawing only works there, and uses System.Drawing.Common 11.0.0. CI builds with `EnableWindowsTargeting` so Windows-only projects build on Linux.
 - README: a Notes section for platform-specific examples; `09-FractalGeneration` says it is Windows-only in its comments.
 
 ## [0.1.0] - 2026-11-29

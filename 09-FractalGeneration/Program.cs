@@ -21,7 +21,6 @@ float factor = maxSize / size;
 int width = (int)((xMax - xMin) * factor);
 int height = (int)((yMax - yMin) * factor);
 
-#pragma warning disable CA1416
 using Bitmap bitmap = new(width, height);
 using Graphics graphics = Graphics.FromImage(bitmap);
 graphics.Clear(Color.White);
@@ -37,7 +36,6 @@ foreach (Line line in lines)
     graphics.DrawLine(pen, sx, sy, ex, ey);
 }
 bitmap.Save($"{DateTime.Now:HH-mm-ss}.png");
-#pragma warning restore CA1416
 
 void AddLine(int level, float x, float y, float length, float angle)
 {

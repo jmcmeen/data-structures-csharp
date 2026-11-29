@@ -12,7 +12,8 @@
         {
             //An array has a fixed size. A List<T> grows and shrinks as you add and remove
             //elements. Inside, it keeps an array, and when that array is full it copies
-            //everything into a new one twice the size.
+            //everything into a new one twice the size. An empty List starts with no room at
+            //all; the first Add makes room for 4, and it doubles from there.
 
             /*------------------List<T> basics-------------------*/
             List<string> fruits = new List<string>();
@@ -76,7 +77,8 @@
             playlist.AddFirst("Song A");
             PrintList("playlist", playlist);
 
-            //Find returns the node holding a value, and we can add right after it
+            //Find returns the node holding a value. Find itself walks the list from the start,
+            //but once you have the node, AddAfter is instant: nothing has to shift
             LinkedListNode<string>? node = playlist.Find("Song B");
             if (node != null)
             {

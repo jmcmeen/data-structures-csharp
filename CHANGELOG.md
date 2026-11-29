@@ -6,6 +6,10 @@ All notable changes to this project are documented here. The format is based on
 
 ## [Unreleased]
 
+### Added
+
+- `05-1-BuildAStackAndQueue`: a stack and a queue each built two ways (on an array, with a circular array for the queue, and from linked nodes) in `LabUtils/StackQueue`, with an undo example and a balanced-brackets checker.
+
 ## [0.1.2] - 2026-11-29
 
 ### Added

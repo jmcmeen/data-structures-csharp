@@ -1,34 +1,65 @@
 # Data Structures in C#
+
+[![CI](https://github.com/jmcmeen/data-structures-csharp/actions/workflows/ci.yml/badge.svg)](https://github.com/jmcmeen/data-structures-csharp/actions/workflows/ci.yml)
+
 Hello World! Here you will find a set of C# projects covering data structures and algorithms
-in Computer Science and Programming Using C#. These examples were developed for a college/univeristy introductory
-course. Many of the examples have comments to guide your thoughts as you learn! 
+in computer science and programming using C#. These examples were developed for a college/university
+data structures course. Many of the examples have comments to guide your thoughts as you learn!
 
-## Topics:
+## Topics
 
-- Arrays
-- Lists
-- Stacks
-- Queues
-- Trees
-- Graphs
+Each folder is one small project, numbered by chapter.
 
-## Notes:
-All examples target .NET 10 and build with the .NET 10 SDK (Visual Studio 2026 or later).
+| Folders | Topic |
+| --- | --- |
+| 01 | C# refresher: value and reference types, the path of execution, extension methods, static members |
+| 02 | Algorithms |
+| 03 | Arrays and sorting algorithms |
+| 04 | Lists |
+| 05 | Stacks and queues |
+| 06 | Dictionaries and sets |
+| 07 | Trees: binary search trees and tries |
+| 08 | Graphs: edges, shortest paths and minimum spanning trees |
+| 09 | Algorithm design: recursion, divide and conquer, dynamic programming, backtracking, genetic algorithms |
 
-To view class diagram files, you will need the Class Desginer under Get Tools and Features.
+`LabUtils` holds the shared data structures (trees, graphs, sorting, circular lists and queues)
+the examples use.
 
-## Helpful Links
-- [Visual Studio](https://visualstudio.microsoft.com/)
-- [C# Language Documentation](https://learn.microsoft.com/en-us/dotnet/csharp/)
+## Getting started
+
+You need the [.NET 10 SDK](https://dotnet.microsoft.com/download). To work in an IDE, use
+[Visual Studio 2026](https://visualstudio.microsoft.com/) or later (Visual Studio 2022 can't open
+.NET 10 projects), or [VS Code](https://code.visualstudio.com/) with the C# Dev Kit extension.
+
+Run any example from the repository folder:
+
+```
+dotnet run --project 05-TowerOfHanoi
+```
+
+Or open `data-structures.sln` in Visual Studio, right-click a project and choose
+**Set as Startup Project**, then run it.
+
+## Helpful links
+
+- [C# language documentation](https://learn.microsoft.com/en-us/dotnet/csharp/)
 - [Microsoft Learn](https://learn.microsoft.com/)
-- [W3Schools C# Tutorial](https://www.w3schools.com/cs/index.php)
+- [W3Schools C# tutorial](https://www.w3schools.com/cs/index.php)
 
-This repository is constantly evolving, so please check back often or give it a star. If you have any 
-suggestions for additions or modifications, please contact me [here](mailto:johnmcmeen@gmail.com).
+If you have any suggestions for additions or changes, please contact me
+[here](mailto:johnmcmeen@gmail.com).
 
 ## Acknowledgments
-Much of this material has been originally sourced from [C-Sharp-Data-Structures-and-Algorithms---Second-Edition](https://github.com/PacktPublishing/C-Sharp-Data-Structures-and-Algorithms---Second-Edition) by Packt Publishing, the companion code for *C# Data Structures and Algorithms* (2nd edition) by Marcin Jamro. The chapter projects (03 onward, except `03-1-Arrays` and `04-1-Lists`) and most of `LabUtils` come from it.
-Many more examples coming soon!
+
+Much of this material comes from [C-Sharp-Data-Structures-and-Algorithms---Second-Edition](https://github.com/PacktPublishing/C-Sharp-Data-Structures-and-Algorithms---Second-Edition)
+by Packt Publishing, the companion code for *C# Data Structures and Algorithms* (2nd edition) by
+Marcin Jamro. The chapter projects (03 onward, except `03-1-Arrays` and `04-1-Lists`) and most of
+`LabUtils` come from it.
+
+## Releases
+
+Every change merged to `main` is released as a new patch version. See
+[CHANGELOG.md](CHANGELOG.md) and the [releases](https://github.com/jmcmeen/data-structures-csharp/releases).
 
 ## License
 

@@ -1,6 +1,9 @@
 ﻿// FRACTAL GENERATION
 // Chapter 9 (See in Action)
 // C# Data Structures and Algorithms, Second Edition
+//
+// System.Drawing only works on Windows, so this project targets Windows
+// (net10.0-windows in the .csproj) and only runs there.
 
 using System.Drawing;
 using System.Drawing.Drawing2D;
@@ -18,7 +21,6 @@ float factor = maxSize / size;
 int width = (int)((xMax - xMin) * factor);
 int height = (int)((yMax - yMin) * factor);
 
-#pragma warning disable CA1416
 using Bitmap bitmap = new(width, height);
 using Graphics graphics = Graphics.FromImage(bitmap);
 graphics.Clear(Color.White);
@@ -34,7 +36,6 @@ foreach (Line line in lines)
     graphics.DrawLine(pen, sx, sy, ex, ey);
 }
 bitmap.Save($"{DateTime.Now:HH-mm-ss}.png");
-#pragma warning restore CA1416
 
 void AddLine(int level, float x, float y, float length, float angle)
 {

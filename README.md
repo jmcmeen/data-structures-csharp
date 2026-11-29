@@ -23,8 +23,7 @@ Each folder is one small project, numbered by chapter.
 | 09 | Algorithm design: recursion, divide and conquer, dynamic programming, greedy algorithms, brute force, backtracking, genetic algorithms |
 
 `LabUtils` holds the shared data structures (trees, graphs, sorting, circular lists and queues)
-the examples use. `02-1-Algorithms` and `04-1-Lists` are placeholders for examples still to be
-written.
+the examples use.
 
 ## Getting started
 
@@ -40,6 +39,11 @@ dotnet run --project 05-ReversingWord
 
 Or open `data-structures.sln` in Visual Studio, right-click a project and choose
 **Set as Startup Project**, then run it.
+
+## Notes
+
+- `09-FractalGeneration` draws with System.Drawing, which only works on Windows, so it targets
+  Windows and only runs there.
 
 ## Helpful links
 

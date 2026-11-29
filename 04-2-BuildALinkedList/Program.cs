@@ -66,6 +66,16 @@ namespace _04_2_BuildALinkedList
 
                 numbers.Remove(thirty);
                 Console.WriteLine($"after removing the 30 node: {numbers}");
+
+                //The removed node no longer belongs to the list, so using it again is an error
+                try
+                {
+                    numbers.Remove(thirty);
+                }
+                catch (InvalidOperationException e)
+                {
+                    Console.WriteLine($"removing it again: {e.Message}");
+                }
             }
 
             Console.WriteLine($"backwards: {string.Join(", ", numbers.Backwards())}\n");
@@ -73,6 +83,8 @@ namespace _04_2_BuildALinkedList
             /*------------------why not always use a List<T>?-------------------*/
             //Adding to the front of a List<T> shifts every element over by one. Adding to the
             //front of a linked list changes two links, however long the list is.
+            //But reading by index is the other way round: List<T> jumps straight there,
+            //while the linked list has to walk. (Times vary by machine; run it a few times)
             const int ITEMS = 50_000;
             System.Diagnostics.Stopwatch timer = System.Diagnostics.Stopwatch.StartNew();
             List<int> arrayList = new List<int>();
@@ -89,9 +101,6 @@ namespace _04_2_BuildALinkedList
                 linked.AddFirst(i);
             }
             Console.WriteLine($"{ITEMS} inserts at the front of our linked list: {timer.ElapsedMilliseconds} ms");
-
-            //But reading by index is the other way round: List<T> jumps straight there,
-            //while the linked list has to walk
         }
     }
 }

@@ -237,6 +237,11 @@ namespace LabUtils
         /// <returns>The values joined by arrows</returns>
         public override string ToString()
         {
+            if (Count == 0)
+            {
+                return "null";
+            }
+
             return string.Join(" -> ", this) + " -> null";
         }
     }

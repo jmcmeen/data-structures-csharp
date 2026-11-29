@@ -13,6 +13,10 @@ namespace LabUtils
         public DoublyLinkedNode<T>? Next { get; set; }
         public DoublyLinkedNode<T>? Previous { get; set; }
 
+        //the list this node is in, or null once it has been removed. The list checks it, so
+        //a node from another list (or one already removed) can't corrupt its links
+        public DoublyLinkedList<T>? List { get; internal set; }
+
         /// <summary>
         /// Parameterized constructor
         /// </summary>
@@ -31,7 +35,7 @@ namespace LabUtils
     /// <typeparam name="T">The type of value the list holds</typeparam>
     public class DoublyLinkedList<T> : IEnumerable<T>
     {
-        //public auto-implemented properties
+        //Head and Tail, so we can add at either end in O(1)
         public DoublyLinkedNode<T>? Head { get; private set; }
         public DoublyLinkedNode<T>? Tail { get; private set; }
         public int Count { get; private set; }
@@ -43,7 +47,7 @@ namespace LabUtils
         /// <returns>The new node</returns>
         public DoublyLinkedNode<T> AddFirst(T value)
         {
-            DoublyLinkedNode<T> node = new DoublyLinkedNode<T>(value);
+            DoublyLinkedNode<T> node = new DoublyLinkedNode<T>(value) { List = this };
 
             if (Head == null)
             {
@@ -67,7 +71,7 @@ namespace LabUtils
         /// <returns>The new node</returns>
         public DoublyLinkedNode<T> AddLast(T value)
         {
-            DoublyLinkedNode<T> node = new DoublyLinkedNode<T>(value);
+            DoublyLinkedNode<T> node = new DoublyLinkedNode<T>(value) { List = this };
 
             if (Tail == null)
             {
@@ -92,12 +96,14 @@ namespace LabUtils
         /// <returns>The new node</returns>
         public DoublyLinkedNode<T> AddAfter(DoublyLinkedNode<T> node, T value)
         {
+            CheckOwner(node);
+
             if (node == Tail)
             {
                 return AddLast(value);
             }
 
-            DoublyLinkedNode<T> newNode = new DoublyLinkedNode<T>(value);
+            DoublyLinkedNode<T> newNode = new DoublyLinkedNode<T>(value) { List = this };
             newNode.Previous = node;
             newNode.Next = node.Next;
             node.Next!.Previous = newNode;
@@ -130,6 +136,8 @@ namespace LabUtils
         /// <param name="node">The node to remove</param>
         public void Remove(DoublyLinkedNode<T> node)
         {
+            CheckOwner(node);
+
             if (node.Previous == null)
             {
                 Head = node.Next;
@@ -148,9 +156,24 @@ namespace LabUtils
                 node.Next.Previous = node.Previous;
             }
 
+            //clear the removed node's links so it can't be used to reach the list any more.
+            //(So if you remove nodes while walking the list, save node.Next before calling Remove)
             node.Next = null;
             node.Previous = null;
+            node.List = null;
             Count--;
+        }
+
+        /// <summary>
+        /// Throws if a node isn't in this list: it belongs to another list, or was removed
+        /// </summary>
+        /// <param name="node">The node to check</param>
+        private void CheckOwner(DoublyLinkedNode<T> node)
+        {
+            if (node.List != this)
+            {
+                throw new InvalidOperationException("The node is not in this list.");
+            }
         }
 
         /// <summary>
@@ -192,6 +215,11 @@ namespace LabUtils
         /// <returns>The values joined by double arrows</returns>
         public override string ToString()
         {
+            if (Count == 0)
+            {
+                return "empty";
+            }
+
             return "null <- " + string.Join(" <-> ", this) + " -> null";
         }
     }

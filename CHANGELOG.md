@@ -6,6 +6,10 @@ All notable changes to this project are documented here. The format is based on
 
 ## [Unreleased]
 
+### Added
+
+- `06-1-BuildAHashTable`: hash tables built from scratch in `LabUtils/HashTable`, one with chaining and one with linear probing (with deleted markers), showing hash codes, buckets, collisions, load factor and resizing, and a lookup timing against `List<T>`.
+
 ## [0.1.3] - 2026-11-29
 
 ### Added

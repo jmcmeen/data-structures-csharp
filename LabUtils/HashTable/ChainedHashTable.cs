@@ -40,10 +40,15 @@
         /// the remainder after dividing by the number of buckets picks one of them.
         /// </summary>
         /// <param name="key">The key</param>
-        /// <param name="bucketCount">How many buckets there are</param>
+        /// <param name="bucketCount">How many buckets there are; must be at least 1</param>
         /// <returns>The bucket index, from 0 to bucketCount - 1</returns>
         public static int BucketFor(TKey key, int bucketCount)
         {
+            if (bucketCount < 1)
+            {
+                throw new ArgumentOutOfRangeException(nameof(bucketCount), "There must be at least one bucket.");
+            }
+
             //& 0x7FFFFFFF clears the sign bit, because GetHashCode can be negative
             return (key.GetHashCode() & 0x7FFFFFFF) % bucketCount;
         }
@@ -60,7 +65,7 @@
 
             for (int i = 0; i < bucket.Count; i++)
             {
-                if (bucket[i].Key.Equals(key))
+                if (EqualityComparer<TKey>.Default.Equals(bucket[i].Key, key))
                 {
                     bucket[i] = new KeyValuePair<TKey, TValue>(key, value);
                     return;
@@ -86,7 +91,7 @@
         {
             foreach (KeyValuePair<TKey, TValue> pair in _buckets[BucketFor(key, _buckets.Length)])
             {
-                if (pair.Key.Equals(key))
+                if (EqualityComparer<TKey>.Default.Equals(pair.Key, key))
                 {
                     value = pair.Value;
                     return true;
@@ -108,7 +113,7 @@
 
             for (int i = 0; i < bucket.Count; i++)
             {
-                if (bucket[i].Key.Equals(key))
+                if (EqualityComparer<TKey>.Default.Equals(bucket[i].Key, key))
                 {
                     bucket.RemoveAt(i);
                     Count--;

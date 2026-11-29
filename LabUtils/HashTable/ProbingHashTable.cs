@@ -19,6 +19,10 @@
         private TValue[] _values;
         private SlotState[] _states;
 
+        //how many slots hold a deleted marker. Markers make searches longer just like full
+        //slots do, so they count toward how full the table is
+        private int _deleted;
+
         //public auto-implemented properties
         public int Count { get; private set; }
 
@@ -28,10 +32,10 @@
         public int Capacity => _keys.Length;
 
         /// <summary>
-        /// The total number of extra slots tried because of collisions, so we can see
-        /// how much probing happened
+        /// The total number of extra slots stepped over by every Put, TryGet and Remove
+        /// (including the re-inserts during a resize), so we can see how much probing happened
         /// </summary>
-        public int Probes { get; private set; }
+        public long Probes { get; private set; }
 
         /// <summary>
         /// Parameterized constructor
@@ -52,23 +56,30 @@
         /// <param name="value">The value</param>
         public void Put(TKey key, TValue value)
         {
-            if ((double)(Count + 1) / Capacity > MAX_LOAD_FACTOR)
-            {
-                Resize(Capacity * 2);
-            }
-
             int index = FindSlot(key, out bool found, out int firstDeleted);
 
+            //an existing key just gets its new value; the table doesn't grow
             if (found)
             {
                 _values[index] = value;
                 return;
             }
 
+            //a new key: full slots and deleted markers together must stay under the limit
+            if ((double)(Count + _deleted + 1) / Capacity > MAX_LOAD_FACTOR)
+            {
+                //if the table is mostly markers, rebuilding at the same size clears them;
+                //otherwise it really is filling up, so double it
+                bool reallyFull = (double)(Count + 1) / Capacity > MAX_LOAD_FACTOR / 2;
+                Resize(reallyFull ? Capacity * 2 : Capacity);
+                index = FindSlot(key, out _, out firstDeleted);
+            }
+
             //reuse a deleted slot we passed on the way, if there was one
             if (firstDeleted != -1)
             {
                 index = firstDeleted;
+                _deleted--;
             }
 
             _keys[index] = key;
@@ -93,6 +104,8 @@
         /// <summary>
         /// Removes a key and its value. The slot is marked Deleted rather than Empty: an
         /// empty slot would stop later searches early and hide keys that probed past it.
+        /// Markers still make searches longer, so they count toward how full the table is,
+        /// and a resize clears them.
         /// </summary>
         /// <param name="key">The key to remove</param>
         /// <returns>True if the key was found and removed</returns>
@@ -107,6 +120,7 @@
             _keys[index] = default!;
             _values[index] = default!;
             _states[index] = SlotState.Deleted;
+            _deleted++;
             Count--;
             return true;
         }
@@ -138,7 +152,8 @@
         /// <param name="key">The key to look for</param>
         /// <param name="found">True if the key is in the table</param>
         /// <param name="firstDeleted">The first deleted slot passed, or -1</param>
-        /// <returns>The key's slot if found, otherwise the empty slot where the search stopped</returns>
+        /// <returns>The key's slot if found, otherwise the empty slot where the search stopped
+        /// (or, if there are no empty slots, the first deleted one)</returns>
         private int FindSlot(TKey key, out bool found, out int firstDeleted)
         {
             firstDeleted = -1;
@@ -152,7 +167,7 @@
                     return index;
                 }
 
-                if (_states[index] == SlotState.Full && _keys[index].Equals(key))
+                if (_states[index] == SlotState.Full && EqualityComparer<TKey>.Default.Equals(_keys[index], key))
                 {
                     found = true;
                     return index;
@@ -173,10 +188,10 @@
         }
 
         /// <summary>
-        /// Moves every pair into a bigger table, hashing each key again. Deleted markers
+        /// Moves every pair into a new table, hashing each key again. Deleted markers
         /// are dropped along the way. O(n)
         /// </summary>
-        /// <param name="capacity">How many slots the new table has</param>
+        /// <param name="capacity">How many slots the new table has (the same size just clears markers)</param>
         private void Resize(int capacity)
         {
             TKey[] oldKeys = _keys;
@@ -187,6 +202,7 @@
             _values = new TValue[capacity];
             _states = new SlotState[capacity];
             Count = 0;
+            _deleted = 0;
 
             for (int i = 0; i < oldKeys.Length; i++)
             {

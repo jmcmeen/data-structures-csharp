@@ -6,6 +6,10 @@ All notable changes to this project are documented here. The format is based on
 
 ## [Unreleased]
 
+### Changed
+
+- `09-FractalGeneration` targets Windows (`net10.0-windows`), since System.Drawing only works there, and uses System.Drawing.Common 11.0.0.
+
 ## [0.1.0] - 2026-11-29
 
 ### Added

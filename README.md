@@ -41,6 +41,8 @@ dotnet run --project 05-ReversingWord
 Or open `data-structures.sln` in Visual Studio, right-click a project and choose
 **Set as Startup Project**, then run it.
 
+`09-FractalGeneration` draws with System.Drawing, which only works on Windows, so it targets Windows.
+
 ## Helpful links
 
 - [C# language documentation](https://learn.microsoft.com/en-us/dotnet/csharp/)

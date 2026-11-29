@@ -6,9 +6,14 @@ All notable changes to this project are documented here. The format is based on
 
 ## [Unreleased]
 
+### Added
+
+- Lessons for `02-1-Algorithms` (Big O by counting steps) and `04-1-Lists` (`List<T>` and `LinkedList<T>`).
+
 ### Changed
 
 - `09-FractalGeneration` targets Windows (`net10.0-windows`), since System.Drawing only works there, and uses System.Drawing.Common 11.0.0.
+- README: a Notes section for platform-specific examples; `09-FractalGeneration` says it is Windows-only in its comments.
 
 ## [0.1.0] - 2026-11-29
 

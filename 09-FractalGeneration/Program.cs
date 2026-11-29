@@ -1,6 +1,9 @@
 ﻿// FRACTAL GENERATION
 // Chapter 9 (See in Action)
 // C# Data Structures and Algorithms, Second Edition
+//
+// System.Drawing only works on Windows, so this project targets Windows
+// (net10.0-windows in the .csproj) and only runs there.
 
 using System.Drawing;
 using System.Drawing.Drawing2D;

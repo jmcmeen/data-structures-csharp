@@ -17,13 +17,13 @@ Each folder is one small project, numbered by chapter.
 | 03 | Arrays and sorting algorithms |
 | 04 | Lists, and a linked list built from scratch |
 | 05 | Stacks and queues, including ones built from scratch |
-| 06 | Dictionaries and sets |
+| 06 | Dictionaries and sets, and a hash table built from scratch |
 | 07 | Trees: general trees, binary search trees and tries |
 | 08 | Graphs: edges, coloring, shortest paths and minimum spanning trees |
 | 09 | Algorithm design: recursion, divide and conquer, dynamic programming, greedy algorithms, brute force, backtracking, genetic algorithms |
 
 `LabUtils` holds the shared data structures (trees, graphs, sorting, circular lists and queues,
-and the linked lists, stacks and queues built from scratch) the examples use.
+and the linked lists, stacks, queues and hash tables built from scratch) the examples use.
 
 ## Getting started
 
@@ -58,9 +58,9 @@ If you have any suggestions for additions or changes, please contact me
 
 Much of this material comes from [C-Sharp-Data-Structures-and-Algorithms---Second-Edition](https://github.com/PacktPublishing/C-Sharp-Data-Structures-and-Algorithms---Second-Edition)
 by Packt Publishing, the companion code for *C# Data Structures and Algorithms* (2nd edition) by
-Marcin Jamro. The chapter projects (03 onward, except `03-1-Arrays`, `04-1-Lists`, `04-2-BuildALinkedList` and
-`05-1-BuildAStackAndQueue`) and the data structures in `LabUtils` (except `LinkedList` and
-`StackQueue`) come from it.
+Marcin Jamro. The chapter projects (03 onward, except `03-1-Arrays`, `04-1-Lists`, `04-2-BuildALinkedList`,
+`05-1-BuildAStackAndQueue` and `06-1-BuildAHashTable`) and the data structures in `LabUtils`
+(except `LinkedList`, `StackQueue` and `HashTable`) come from it.
 
 ## Releases
 

@@ -24,7 +24,7 @@
 
 public class Thing
 {
-    public string Stuff { get; set; }
+    public string Stuff { get; set; } = string.Empty;
     public byte Byte { get; set; }
     public int Id { get; set; }
     public static int NumThings { get; set; }

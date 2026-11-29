@@ -12,18 +12,19 @@ Each folder is one small project, numbered by chapter.
 
 | Folders | Topic |
 | --- | --- |
-| 01 | C# refresher: value and reference types, the path of execution, extension methods, static members |
+| 01 | C# refresher: Hello World, value and reference types, the path of execution, extension methods, static members |
 | 02 | Algorithms |
 | 03 | Arrays and sorting algorithms |
 | 04 | Lists |
 | 05 | Stacks and queues |
 | 06 | Dictionaries and sets |
-| 07 | Trees: binary search trees and tries |
-| 08 | Graphs: edges, shortest paths and minimum spanning trees |
-| 09 | Algorithm design: recursion, divide and conquer, dynamic programming, backtracking, genetic algorithms |
+| 07 | Trees: general trees, binary search trees and tries |
+| 08 | Graphs: edges, coloring, shortest paths and minimum spanning trees |
+| 09 | Algorithm design: recursion, divide and conquer, dynamic programming, greedy algorithms, brute force, backtracking, genetic algorithms |
 
 `LabUtils` holds the shared data structures (trees, graphs, sorting, circular lists and queues)
-the examples use.
+the examples use. `02-1-Algorithms` and `04-1-Lists` are placeholders for examples still to be
+written.
 
 ## Getting started
 
@@ -34,7 +35,7 @@ You need the [.NET 10 SDK](https://dotnet.microsoft.com/download). To work in an
 Run any example from the repository folder:
 
 ```
-dotnet run --project 05-TowerOfHanoi
+dotnet run --project 05-ReversingWord
 ```
 
 Or open `data-structures.sln` in Visual Studio, right-click a project and choose
@@ -53,12 +54,12 @@ If you have any suggestions for additions or changes, please contact me
 
 Much of this material comes from [C-Sharp-Data-Structures-and-Algorithms---Second-Edition](https://github.com/PacktPublishing/C-Sharp-Data-Structures-and-Algorithms---Second-Edition)
 by Packt Publishing, the companion code for *C# Data Structures and Algorithms* (2nd edition) by
-Marcin Jamro. The chapter projects (03 onward, except `03-1-Arrays` and `04-1-Lists`) and most of
-`LabUtils` come from it.
+Marcin Jamro. The chapter projects (03 onward, except `03-1-Arrays` and `04-1-Lists`) and the data
+structures in `LabUtils` come from it.
 
 ## Releases
 
-Every change merged to `main` is released as a new patch version. See
+Merges to `main` are released as patch versions. See
 [CHANGELOG.md](CHANGELOG.md) and the [releases](https://github.com/jmcmeen/data-structures-csharp/releases).
 
 ## License

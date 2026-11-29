@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format is based on
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-11-29
+
 ### Added
 
 - Lessons for `02-1-Algorithms` (Big O by counting steps) and `04-1-Lists` (`List<T>` and `LinkedList<T>`).
